@@ -2,16 +2,18 @@
 import { ref, onMounted, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const { t } = useI18n()
+const { locale, messages } = useI18n()
+
+const msg = computed(() => (messages.value[locale.value] as any).demo)
 
 // 模拟对话数据
-const messages = computed(() => t('demo.messages') as Array<{
+const chatMessages = computed(() => msg.value.messages as Array<{
   role: 'assistant' | 'user'
   content: string
   toolCall?: { name: string; status: string; result: string }
 }>)
 
-const displayedMessages = ref<typeof messages.value>([])
+const displayedMessages = ref<typeof chatMessages.value>([])
 const isTyping = ref(false)
 const currentText = ref('')
 const typingIndex = ref(0)
@@ -29,7 +31,7 @@ function typeMessage(text: string, index: number) {
         typingIndex.value++
       } else {
         clearInterval(interval)
-        displayedMessages.value.push(messages.value[index])
+        displayedMessages.value.push(chatMessages.value[index])
         isTyping.value = false
         resolve()
       }
@@ -40,13 +42,13 @@ function typeMessage(text: string, index: number) {
 // 依次显示消息
 async function playDemo() {
   displayedMessages.value = []
-  for (let i = 0; i < messages.value.length; i++) {
-    const msg = messages.value[i]
-    if (msg.role === 'assistant' && i > 0) {
-      await typeMessage(msg.content, i)
+  for (let i = 0; i < chatMessages.value.length; i++) {
+    const m = chatMessages.value[i]
+    if (m.role === 'assistant' && i > 0) {
+      await typeMessage(m.content, i)
       await new Promise((r) => setTimeout(r, 500))
     } else {
-      displayedMessages.value.push(msg)
+      displayedMessages.value.push(m)
       await new Promise((r) => setTimeout(r, 800))
     }
   }
@@ -75,13 +77,13 @@ onMounted(() => {
       <!-- 标题 -->
       <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
         <span class="inline-block px-4 py-1.5 bg-brand-50 text-brand-600 rounded-full text-sm font-medium mb-4">
-          {{ t('demo.badge') }}
+          {{ msg.badge }}
         </span>
         <h2 class="heading-2 text-gray-900 mb-4">
-          {{ t('demo.title') }}
+          {{ msg.title }}
         </h2>
         <p class="text-lg text-gray-600">
-          {{ t('demo.subtitle') }}
+          {{ msg.subtitle }}
         </p>
       </div>
 
@@ -94,10 +96,10 @@ onMounted(() => {
               <div class="i-carbon-chat text-white text-xl" />
             </div>
             <div>
-              <h3 class="text-white font-semibold">{{ t('demo.assistantName') }}</h3>
+              <h3 class="text-white font-semibold">{{ msg.assistantName }}</h3>
               <div class="flex items-center gap-1.5">
                 <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                <span class="text-sm text-white/80">{{ t('demo.online') }}</span>
+                <span class="text-sm text-white/80">{{ msg.online }}</span>
               </div>
             </div>
           </div>
@@ -105,18 +107,18 @@ onMounted(() => {
           <!-- 消息列表 -->
           <div class="h-96 overflow-y-auto p-6 space-y-4">
             <div
-              v-for="(msg, index) in displayedMessages"
+              v-for="(m, index) in displayedMessages"
               :key="index"
               class="flex gap-3"
-              :class="msg.role === 'user' ? 'flex-row-reverse' : ''"
+              :class="m.role === 'user' ? 'flex-row-reverse' : ''"
             >
               <!-- 头像 -->
               <div
                 class="w-8 h-8 rounded-lg flex-shrink-0 flex items-center justify-center"
-                :class="msg.role === 'user' ? 'bg-brand-100' : 'bg-brand-600'"
+                :class="m.role === 'user' ? 'bg-brand-100' : 'bg-brand-600'"
               >
                 <div
-                  :class="msg.role === 'user' ? 'i-carbon-user text-brand-600' : 'i-carbon-chat text-white'"
+                  :class="m.role === 'user' ? 'i-carbon-user text-brand-600' : 'i-carbon-chat text-white'"
                   class="text-sm"
                 />
               </div>
@@ -124,30 +126,30 @@ onMounted(() => {
               <!-- 消息气泡 -->
               <div
                 class="max-w-[80%] rounded-2xl px-4 py-3"
-                :class="msg.role === 'user'
+                :class="m.role === 'user'
                   ? 'bg-brand-600 text-white rounded-tr-md'
                   : 'bg-gray-100 text-gray-800 rounded-tl-md'"
               >
                 <!-- 工具调用 -->
                 <div
-                  v-if="msg.toolCall"
+                  v-if="m.toolCall"
                   class="mb-3 p-3 bg-white/10 rounded-xl text-sm"
                 >
                   <div class="flex items-center gap-2 mb-1">
                     <div class="i-carbon-tools text-xs" />
-                    <span class="font-medium">{{ msg.toolCall.name }}</span>
+                    <span class="font-medium">{{ m.toolCall.name }}</span>
                     <span
                       class="px-2 py-0.5 rounded-full text-xs"
-                      :class="msg.toolCall.status === 'success' ? 'bg-green-500/20 text-green-300' : 'bg-yellow-500/20 text-yellow-300'"
+                      :class="m.toolCall.status === 'success' ? 'bg-green-500/20 text-green-300' : 'bg-yellow-500/20 text-yellow-300'"
                     >
-                      {{ msg.toolCall.status === 'success' ? t('demo.success') : t('demo.running') }}
+                      {{ m.toolCall.status === 'success' ? msg.success : msg.running }}
                     </span>
                   </div>
-                  <div class="text-white/70">{{ msg.toolCall.result }}</div>
+                  <div class="text-white/70">{{ m.toolCall.result }}</div>
                 </div>
 
                 <!-- 消息内容 -->
-                <div class="whitespace-pre-wrap text-sm leading-relaxed">{{ msg.content }}</div>
+                <div class="whitespace-pre-wrap text-sm leading-relaxed">{{ m.content }}</div>
               </div>
             </div>
 
@@ -171,7 +173,7 @@ onMounted(() => {
                 <div class="i-carbon-attachment text-xl" />
               </button>
               <div class="flex-1 bg-gray-50 rounded-xl px-4 py-2.5 text-gray-400 text-sm">
-                {{ t('demo.placeholder') }}
+                {{ msg.placeholder }}
               </div>
               <button class="p-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition-colors cursor-pointer">
                 <div class="i-carbon-send text-xl" />
@@ -182,7 +184,7 @@ onMounted(() => {
 
         <!-- 提示文字 -->
         <p class="text-center text-gray-500 text-sm mt-6">
-          {{ t('demo.hint') }}
+          {{ msg.hint }}
         </p>
       </div>
     </div>

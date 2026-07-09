@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const { t } = useI18n()
+const { locale, messages } = useI18n()
+
+const msg = computed(() => (messages.value[locale.value] as any).footer)
 </script>
 
 <template>
@@ -17,15 +20,15 @@ const { t } = useI18n()
             <span class="text-xl font-bold">AI Chat</span>
           </div>
           <p class="text-gray-400 leading-relaxed">
-            {{ t('footer.tagline') }}
+            {{ msg.tagline }}
           </p>
         </div>
 
         <!-- 产品 -->
         <div>
-          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">{{ t('footer.product') }}</h4>
+          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">{{ msg.product }}</h4>
           <ul class="space-y-3">
-            <li v-for="(link, i) in t('footer.productLinks')" :key="i">
+            <li v-for="(link, i) in msg.productLinks" :key="i">
               <a :href="i === 0 ? '#features' : i === 1 ? '#demo' : '#'" class="text-gray-400 hover:text-white transition-colors">{{ link }}</a>
             </li>
           </ul>
@@ -33,9 +36,9 @@ const { t } = useI18n()
 
         <!-- 文档 -->
         <div>
-          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">{{ t('footer.docs') }}</h4>
+          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">{{ msg.docs }}</h4>
           <ul class="space-y-3">
-            <li v-for="(link, i) in t('footer.docLinks')" :key="i">
+            <li v-for="(link, i) in msg.docLinks" :key="i">
               <a href="#" class="text-gray-400 hover:text-white transition-colors">{{ link }}</a>
             </li>
           </ul>
@@ -43,7 +46,7 @@ const { t } = useI18n()
 
         <!-- 联系 -->
         <div>
-          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">{{ t('footer.contactUs') }}</h4>
+          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">{{ msg.contactUs }}</h4>
           <ul class="space-y-3">
             <li class="flex items-center gap-2 text-gray-400">
               <div class="i-carbon-email" />
@@ -60,11 +63,11 @@ const { t } = useI18n()
       <!-- 底部版权 -->
       <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
         <p class="text-gray-500 text-sm">
-          {{ t('footer.copyright') }}
+          {{ msg.copyright }}
         </p>
         <div class="flex gap-6">
-          <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">{{ t('footer.privacy') }}</a>
-          <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">{{ t('footer.terms') }}</a>
+          <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">{{ msg.privacy }}</a>
+          <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">{{ msg.terms }}</a>
         </div>
       </div>
     </div>

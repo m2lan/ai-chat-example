@@ -2,15 +2,16 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const { t } = useI18n()
+const { locale, messages } = useI18n()
+
+const msg = computed(() => (messages.value[locale.value] as any).features)
 
 const icons = ['i-carbon-flash', 'i-carbon-flow-stream', 'i-carbon-link', 'i-carbon-document-attachment', 'i-carbon-session-border-control', 'i-carbon-code']
 const colors = ['text-amber-500', 'text-blue-500', 'text-violet-500', 'text-emerald-500', 'text-rose-500', 'text-cyan-500']
 const bgs = ['bg-amber-50', 'bg-blue-50', 'bg-violet-50', 'bg-emerald-50', 'bg-rose-50', 'bg-cyan-50']
 
 const features = computed(() => {
-  const items = t('features.items') as Array<{ title: string; description: string }>
-  return items.map((item, i) => ({
+  return msg.value.items.map((item: { title: string; description: string }, i: number) => ({
     ...item,
     icon: icons[i],
     color: colors[i],
@@ -25,13 +26,13 @@ const features = computed(() => {
       <!-- 标题 -->
       <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
         <span class="inline-block px-4 py-1.5 bg-brand-50 text-brand-600 rounded-full text-sm font-medium mb-4">
-          {{ t('features.badge') }}
+          {{ msg.badge }}
         </span>
         <h2 class="heading-2 text-gray-900 mb-4">
-          {{ t('features.title') }}
+          {{ msg.title }}
         </h2>
         <p class="text-lg text-gray-600">
-          {{ t('features.subtitle') }}
+          {{ msg.subtitle }}
         </p>
       </div>
 

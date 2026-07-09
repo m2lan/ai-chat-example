@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const { t } = useI18n()
+const { locale, messages } = useI18n()
+
+const msg = computed(() => (messages.value[locale.value] as any).hero)
 
 function scrollToDemo() {
   document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' })
@@ -24,37 +27,37 @@ function scrollToDemo() {
         <div class="text-center lg:text-left">
           <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 rounded-full mb-6 backdrop-blur-sm">
             <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-            <span class="text-sm text-white/90">{{ t('hero.badge') }}</span>
+            <span class="text-sm text-white/90">{{ msg.badge }}</span>
           </div>
 
           <h1 class="heading-1 text-white mb-6">
-            {{ t('hero.titleLine1') }}
+            {{ msg.titleLine1 }}
             <br />
-            <span class="gradient-text">{{ t('hero.titleLine2') }}</span>
+            <span class="gradient-text">{{ msg.titleLine2 }}</span>
           </h1>
 
           <p class="text-lg md:text-xl text-white/80 mb-8 max-w-xl mx-auto lg:mx-0">
-            {{ t('hero.description') }}
+            {{ msg.description }}
           </p>
 
           <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
             <button class="btn-primary bg-white! text-brand-700! hover:bg-gray-100! text-lg! px-8! py-3!">
               <span class="i-carbon-logo-github mr-2" />
-              {{ t('hero.viewSource') }}
+              {{ msg.viewSource }}
             </button>
             <button
               class="btn-outline border-white! text-white! hover:bg-white! hover:text-brand-700! text-lg! px-8! py-3!"
               @click="scrollToDemo"
             >
               <span class="i-carbon-play mr-2" />
-              {{ t('hero.liveDemo') }}
+              {{ msg.liveDemo }}
             </button>
           </div>
 
           <!-- 特性标签 -->
           <div class="flex flex-wrap gap-3 mt-10 justify-center lg:justify-start">
             <span
-              v-for="tag in t('hero.tags')"
+              v-for="tag in msg.tags"
               :key="tag"
               class="px-3 py-1 bg-white/10 rounded-full text-sm text-white/80 backdrop-blur-sm"
             >
