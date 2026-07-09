@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 function scrollToDemo() {
   document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' })
 }
@@ -20,38 +24,37 @@ function scrollToDemo() {
         <div class="text-center lg:text-left">
           <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 rounded-full mb-6 backdrop-blur-sm">
             <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-            <span class="text-sm text-white/90">全新发布 v1.0</span>
+            <span class="text-sm text-white/90">{{ t('hero.badge') }}</span>
           </div>
 
           <h1 class="heading-1 text-white mb-6">
-            一行代码
+            {{ t('hero.titleLine1') }}
             <br />
-            <span class="gradient-text">集成 AI 对话</span>
+            <span class="gradient-text">{{ t('hero.titleLine2') }}</span>
           </h1>
 
           <p class="text-lg md:text-xl text-white/80 mb-8 max-w-xl mx-auto lg:mx-0">
-            基于 AgentX 的可嵌入式 AI 对话组件，适配多种后端，
-            支持流式响应、实体链接、文件上传，开箱即用。
+            {{ t('hero.description') }}
           </p>
 
           <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
             <button class="btn-primary bg-white! text-brand-700! hover:bg-gray-100! text-lg! px-8! py-3!">
               <span class="i-carbon-logo-github mr-2" />
-              查看源码
+              {{ t('hero.viewSource') }}
             </button>
             <button
               class="btn-outline border-white! text-white! hover:bg-white! hover:text-brand-700! text-lg! px-8! py-3!"
               @click="scrollToDemo"
             >
               <span class="i-carbon-play mr-2" />
-              在线演示
+              {{ t('hero.liveDemo') }}
             </button>
           </div>
 
           <!-- 特性标签 -->
           <div class="flex flex-wrap gap-3 mt-10 justify-center lg:justify-start">
             <span
-              v-for="tag in ['Vue 3', 'TypeScript', '流式响应', 'SSE', '无侵入']"
+              v-for="tag in t('hero.tags')"
               :key="tag"
               class="px-3 py-1 bg-white/10 rounded-full text-sm text-white/80 backdrop-blur-sm"
             >
@@ -78,7 +81,7 @@ function scrollToDemo() {
   <span class="text-green-400">api</span>: <span class="text-orange-300">createAgentxAdapter</span>({
     <span class="text-green-400">baseUrl</span>: <span class="text-yellow-300">'/api'</span>
   }),
-  <span class="text-green-400">assistantName</span>: <span class="text-yellow-300">'AI 助手'</span>
+  <span class="text-green-400">assistantName</span>: <span class="text-yellow-300">'AI Assistant'</span>
 }
 <span class="text-violet-400">&lt;/script&gt;</span>
 

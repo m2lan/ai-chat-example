@@ -1,48 +1,22 @@
 <script setup lang="ts">
-const features = [
-  {
-    icon: 'i-carbon-flash',
-    title: '开箱即用',
-    description: '一行代码集成到任何 Vue 3 项目，无需复杂配置，即装即用。',
-    color: 'text-amber-500',
-    bg: 'bg-amber-50',
-  },
-  {
-    icon: 'i-carbon-flow-stream',
-    title: '流式响应',
-    description: '支持 SSE 流式输出，兼容 AgentX、Spring AI 等多种后端格式。',
-    color: 'text-blue-500',
-    bg: 'bg-blue-50',
-  },
-  {
-    icon: 'i-carbon-link',
-    title: '实体链接',
-    description: '自动识别业务实体，支持自定义路由映射和点击回调。',
-    color: 'text-violet-500',
-    bg: 'bg-violet-50',
-  },
-  {
-    icon: 'i-carbon-document-attachment',
-    title: '文件上传',
-    description: '支持图片粘贴、文件上传，自动检测后端 uploadFile 方法。',
-    color: 'text-emerald-500',
-    bg: 'bg-emerald-50',
-  },
-  {
-    icon: 'i-carbon-session-border-control',
-    title: '会话管理',
-    description: '内置 localStorage 持久化，支持多会话切换和历史记录。',
-    color: 'text-rose-500',
-    bg: 'bg-rose-50',
-  },
-  {
-    icon: 'i-carbon-code',
-    title: 'Headless 模式',
-    description: '提供纯逻辑 Composables，完全自定义 UI，零样式侵入。',
-    color: 'text-cyan-500',
-    bg: 'bg-cyan-50',
-  },
-]
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
+const icons = ['i-carbon-flash', 'i-carbon-flow-stream', 'i-carbon-link', 'i-carbon-document-attachment', 'i-carbon-session-border-control', 'i-carbon-code']
+const colors = ['text-amber-500', 'text-blue-500', 'text-violet-500', 'text-emerald-500', 'text-rose-500', 'text-cyan-500']
+const bgs = ['bg-amber-50', 'bg-blue-50', 'bg-violet-50', 'bg-emerald-50', 'bg-rose-50', 'bg-cyan-50']
+
+const features = computed(() => {
+  const items = t('features.items') as Array<{ title: string; description: string }>
+  return items.map((item, i) => ({
+    ...item,
+    icon: icons[i],
+    color: colors[i],
+    bg: bgs[i],
+  }))
+})
 </script>
 
 <template>
@@ -51,13 +25,13 @@ const features = [
       <!-- 标题 -->
       <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
         <span class="inline-block px-4 py-1.5 bg-brand-50 text-brand-600 rounded-full text-sm font-medium mb-4">
-          核心功能
+          {{ t('features.badge') }}
         </span>
         <h2 class="heading-2 text-gray-900 mb-4">
-          为什么选择 AI Chat Widget
+          {{ t('features.title') }}
         </h2>
         <p class="text-lg text-gray-600">
-          专注于开发者体验和用户交互，提供企业级的 AI 对话解决方案
+          {{ t('features.subtitle') }}
         </p>
       </div>
 

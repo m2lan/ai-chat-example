@@ -1,30 +1,15 @@
 <script setup lang="ts">
-import { ref, onMounted, shallowRef } from 'vue'
+import { ref, onMounted, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 // 模拟对话数据
-const messages = ref([
-  {
-    role: 'assistant' as const,
-    content: '你好！我是 AI 助手，有什么可以帮你的吗？',
-  },
-  {
-    role: 'user' as const,
-    content: '帮我查看一下今天的销售数据',
-  },
-  {
-    role: 'assistant' as const,
-    content: '好的，正在为您查询今日销售数据...',
-    toolCall: {
-      name: 'querySalesData',
-      status: 'success',
-      result: '今日销售额: ¥128,560',
-    },
-  },
-  {
-    role: 'assistant' as const,
-    content: '今日销售数据如下：\n\n📊 **今日销售额**: ¥128,560\n📈 **环比增长**: +12.5%\n👥 **订单数**: 326 单\n\n需要我生成详细的分析报告吗？',
-  },
-])
+const messages = computed(() => t('demo.messages') as Array<{
+  role: 'assistant' | 'user'
+  content: string
+  toolCall?: { name: string; status: string; result: string }
+}>)
 
 const displayedMessages = ref<typeof messages.value>([])
 const isTyping = ref(false)
@@ -90,13 +75,13 @@ onMounted(() => {
       <!-- 标题 -->
       <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
         <span class="inline-block px-4 py-1.5 bg-brand-50 text-brand-600 rounded-full text-sm font-medium mb-4">
-          在线演示
+          {{ t('demo.badge') }}
         </span>
         <h2 class="heading-2 text-gray-900 mb-4">
-          看看实际效果
+          {{ t('demo.title') }}
         </h2>
         <p class="text-lg text-gray-600">
-          支持流式响应、工具调用、实体链接，还原真实业务场景
+          {{ t('demo.subtitle') }}
         </p>
       </div>
 
@@ -109,10 +94,10 @@ onMounted(() => {
               <div class="i-carbon-chat text-white text-xl" />
             </div>
             <div>
-              <h3 class="text-white font-semibold">AI 助手</h3>
+              <h3 class="text-white font-semibold">{{ t('demo.assistantName') }}</h3>
               <div class="flex items-center gap-1.5">
                 <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                <span class="text-sm text-white/80">在线</span>
+                <span class="text-sm text-white/80">{{ t('demo.online') }}</span>
               </div>
             </div>
           </div>
@@ -155,7 +140,7 @@ onMounted(() => {
                       class="px-2 py-0.5 rounded-full text-xs"
                       :class="msg.toolCall.status === 'success' ? 'bg-green-500/20 text-green-300' : 'bg-yellow-500/20 text-yellow-300'"
                     >
-                      {{ msg.toolCall.status === 'success' ? '成功' : '执行中' }}
+                      {{ msg.toolCall.status === 'success' ? t('demo.success') : t('demo.running') }}
                     </span>
                   </div>
                   <div class="text-white/70">{{ msg.toolCall.result }}</div>
@@ -186,7 +171,7 @@ onMounted(() => {
                 <div class="i-carbon-attachment text-xl" />
               </button>
               <div class="flex-1 bg-gray-50 rounded-xl px-4 py-2.5 text-gray-400 text-sm">
-                输入消息...
+                {{ t('demo.placeholder') }}
               </div>
               <button class="p-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition-colors cursor-pointer">
                 <div class="i-carbon-send text-xl" />
@@ -197,7 +182,7 @@ onMounted(() => {
 
         <!-- 提示文字 -->
         <p class="text-center text-gray-500 text-sm mt-6">
-          💡 这是一个演示动画，实际组件支持实时流式对话
+          {{ t('demo.hint') }}
         </p>
       </div>
     </div>

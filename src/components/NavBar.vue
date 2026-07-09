@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { setLocale } from '../i18n'
+
+const { t, locale } = useI18n()
 
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
@@ -14,6 +18,10 @@ function scrollToSection(id: string) {
     el.scrollIntoView({ behavior: 'smooth' })
     isMobileMenuOpen.value = false
   }
+}
+
+function toggleLocale() {
+  setLocale(locale.value === 'zh-CN' ? 'en' : 'zh-CN')
 }
 
 onMounted(() => {
@@ -47,16 +55,27 @@ onUnmounted(() => {
       <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-8">
         <button
-          v-for="item in ['功能特性', '演示', '联系我们']"
-          :key="item"
+          v-for="item in [
+            { label: t('nav.features'), id: 'features' },
+            { label: t('nav.demo'), id: 'demo' },
+            { label: t('nav.contact'), id: 'contact' },
+          ]"
+          :key="item.id"
           class="text-sm font-medium transition-colors duration-300 hover:text-brand-500 cursor-pointer"
           :class="isScrolled ? 'text-gray-600' : 'text-white/90'"
-          @click="scrollToSection(item === '功能特性' ? 'features' : item === '演示' ? 'demo' : 'contact')"
+          @click="scrollToSection(item.id)"
         >
-          {{ item }}
+          {{ item.label }}
+        </button>
+        <button
+          class="text-sm font-medium transition-colors duration-300 hover:text-brand-500 cursor-pointer px-2"
+          :class="isScrolled ? 'text-gray-600' : 'text-white/90'"
+          @click="toggleLocale"
+        >
+          {{ locale === 'zh-CN' ? 'EN' : '中文' }}
         </button>
         <button class="btn-primary text-sm! px-5! py-2!">
-          开始使用
+          {{ t('nav.getStarted') }}
         </button>
       </nav>
 
@@ -84,15 +103,25 @@ onUnmounted(() => {
       >
         <div class="px-6 py-4 space-y-3">
           <button
-            v-for="item in ['功能特性', '演示', '联系我们']"
-            :key="item"
+            v-for="item in [
+              { label: t('nav.features'), id: 'features' },
+              { label: t('nav.demo'), id: 'demo' },
+              { label: t('nav.contact'), id: 'contact' },
+            ]"
+            :key="item.id"
             class="block w-full text-left px-4 py-2.5 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer"
-            @click="scrollToSection(item === '功能特性' ? 'features' : item === '演示' ? 'demo' : 'contact')"
+            @click="scrollToSection(item.id)"
           >
-            {{ item }}
+            {{ item.label }}
+          </button>
+          <button
+            class="block w-full text-left px-4 py-2.5 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer"
+            @click="toggleLocale"
+          >
+            {{ locale === 'zh-CN' ? 'English' : '中文' }}
           </button>
           <button class="btn-primary w-full text-sm!">
-            开始使用
+            {{ t('nav.getStarted') }}
           </button>
         </div>
       </div>

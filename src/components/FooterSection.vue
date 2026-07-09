@@ -1,3 +1,9 @@
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+</script>
+
 <template>
   <footer id="contact" class="bg-slate-900 text-white py-16 md:py-20">
     <div class="section-container">
@@ -11,35 +17,33 @@
             <span class="text-xl font-bold">AI Chat</span>
           </div>
           <p class="text-gray-400 leading-relaxed">
-            基于 AgentX 的可嵌入式 AI 对话组件，让智能对话触手可及。
+            {{ t('footer.tagline') }}
           </p>
         </div>
 
         <!-- 产品 -->
         <div>
-          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">产品</h4>
+          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">{{ t('footer.product') }}</h4>
           <ul class="space-y-3">
-            <li><a href="#features" class="text-gray-400 hover:text-white transition-colors">功能特性</a></li>
-            <li><a href="#demo" class="text-gray-400 hover:text-white transition-colors">在线演示</a></li>
-            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">定价方案</a></li>
-            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">更新日志</a></li>
+            <li v-for="(link, i) in t('footer.productLinks')" :key="i">
+              <a :href="i === 0 ? '#features' : i === 1 ? '#demo' : '#'" class="text-gray-400 hover:text-white transition-colors">{{ link }}</a>
+            </li>
           </ul>
         </div>
 
         <!-- 文档 -->
         <div>
-          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">文档</h4>
+          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">{{ t('footer.docs') }}</h4>
           <ul class="space-y-3">
-            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">快速开始</a></li>
-            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">API 参考</a></li>
-            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">示例代码</a></li>
-            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">常见问题</a></li>
+            <li v-for="(link, i) in t('footer.docLinks')" :key="i">
+              <a href="#" class="text-gray-400 hover:text-white transition-colors">{{ link }}</a>
+            </li>
           </ul>
         </div>
 
         <!-- 联系 -->
         <div>
-          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">联系我们</h4>
+          <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">{{ t('footer.contactUs') }}</h4>
           <ul class="space-y-3">
             <li class="flex items-center gap-2 text-gray-400">
               <div class="i-carbon-email" />
@@ -56,11 +60,11 @@
       <!-- 底部版权 -->
       <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
         <p class="text-gray-500 text-sm">
-          © 2026 AI Chat Widget. All rights reserved.
+          {{ t('footer.copyright') }}
         </p>
         <div class="flex gap-6">
-          <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">隐私政策</a>
-          <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">服务条款</a>
+          <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">{{ t('footer.privacy') }}</a>
+          <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">{{ t('footer.terms') }}</a>
         </div>
       </div>
     </div>
