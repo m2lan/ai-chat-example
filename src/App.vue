@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { watch } from 'vue'
+import { watch, ref, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import NavBar from './components/NavBar.vue'
 import HeroSection from './components/HeroSection.vue'
@@ -11,7 +11,6 @@ import { AiChatWidget } from '@agentx/ai-chat-widget'
 import '@agentx/ai-chat-widget/style.css'
 import type { ChatWidgetConfig } from '@agentx/ai-chat-widget'
 import { createOpenAIAdapter } from './adapters/openai-adapter'
-import { ref } from 'vue'
 
 useScrollAnimation()
 
@@ -36,6 +35,21 @@ function buildChatConfig(): ChatWidgetConfig {
 
 const chatConfig = ref<ChatWidgetConfig>(buildChatConfig())
 
+// 控制聊天窗口开关
+const chatOpen = ref(false)
+
+function onOpenChat() {
+  chatOpen.value = true
+}
+
+onMounted(() => {
+  window.addEventListener('open-chat', onOpenChat)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('open-chat', onOpenChat)
+})
+
 // locale 变化时只更新 i18n 相关字段，不重建整个 config
 watch(locale, () => {
   const cm = messages.value[locale.value] as any
@@ -59,6 +73,6 @@ watch(locale, () => {
       <DemoSection />
     </main>
     <FooterSection />
-    <AiChatWidget :config="chatConfig" />
+    <AiChatWidget v-model="chatOpen" :config="chatConfig" />
   </div>
 </template>

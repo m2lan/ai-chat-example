@@ -24,6 +24,10 @@ function toggleLocale() {
   setLocale(locale.value === 'zh-CN' ? 'en' : 'zh-CN')
 }
 
+function dispatchOpenChat() {
+  window.dispatchEvent(new CustomEvent('open-chat'))
+}
+
 onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true })
 })
@@ -74,7 +78,7 @@ onUnmounted(() => {
         >
           {{ locale === 'zh-CN' ? 'EN' : '中文' }}
         </button>
-        <button class="btn-primary text-sm! px-5! py-2!">
+        <button class="btn-primary text-sm! px-5! py-2!" @click="dispatchOpenChat">
           {{ t('nav.getStarted') }}
         </button>
       </nav>
@@ -120,7 +124,7 @@ onUnmounted(() => {
           >
             {{ locale === 'zh-CN' ? 'English' : '中文' }}
           </button>
-          <button class="btn-primary w-full text-sm!">
+          <button class="btn-primary w-full text-sm!" @click="dispatchOpenChat">
             {{ t('nav.getStarted') }}
           </button>
         </div>
