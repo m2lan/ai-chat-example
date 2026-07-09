@@ -5,15 +5,17 @@ import FeatureSection from './components/FeatureSection.vue'
 import DemoSection from './components/DemoSection.vue'
 import FooterSection from './components/FooterSection.vue'
 import { useScrollAnimation } from './composables/useScrollAnimation'
-import { AiChatWidget, createChatServiceAdapter } from '@agentx/ai-chat-widget'
+import { AiChatWidget } from '@agentx/ai-chat-widget'
 import '@agentx/ai-chat-widget/style.css'
 import type { ChatWidgetConfig } from '@agentx/ai-chat-widget'
+import { createOpenAIAdapter } from './adapters/openai-adapter'
 
 useScrollAnimation()
 
 const chatConfig: ChatWidgetConfig = {
-  api: createChatServiceAdapter({
-    baseUrl: import.meta.env.VITE_CHAT_API_URL || 'http://localhost:8084'
+  api: createOpenAIAdapter({
+    baseUrl: import.meta.env.VITE_CHAT_API_URL || '/api/v1/chat',
+    model: 'glm-4.1v-thinking-flash',
   }),
   assistantName: 'AI 助手',
   welcomeMessage: '你好！有什么可以帮你的？',
