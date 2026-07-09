@@ -26,11 +26,11 @@ npm run build
 
 ```vue
 <script setup>
-import { AiChatWidget, createAgentxAdapter } from '@agentx/ai-chat-widget'
+import { AiChatWidget, createChatServiceAdapter } from '@agentx/ai-chat-widget'
 import '@agentx/ai-chat-widget/style.css'
 
 const config = {
-  api: createAgentxAdapter({ baseUrl: '/api' }),
+  api: createChatServiceAdapter({ baseUrl: 'http://localhost:8084' }),
   assistantName: 'AI 助手'
 }
 </script>
@@ -39,6 +39,14 @@ const config = {
   <AiChatWidget :config="config" />
 </template>
 ```
+
+## 环境变量
+
+| 变量 | 说明 | 默认值 |
+|------|------|--------|
+| `VITE_CHAT_API_URL` | Chat 服务地址 | `http://localhost:8084` |
+
+复制 `.env.example` 为 `.env` 进行配置。
 
 ## 项目结构
 

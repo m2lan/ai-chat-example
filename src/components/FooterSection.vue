@@ -43,15 +43,11 @@
           <ul class="space-y-3">
             <li class="flex items-center gap-2 text-gray-400">
               <div class="i-carbon-email" />
-              <span>support@example.com</span>
+              <span>zyk0925@gmail.com</span>
             </li>
             <li class="flex items-center gap-2 text-gray-400">
               <div class="i-carbon-logo-github" />
-              <a href="#" class="hover:text-white transition-colors">GitHub</a>
-            </li>
-            <li class="flex items-center gap-2 text-gray-400">
-              <div class="i-carbon-logo-discord" />
-              <a href="#" class="hover:text-white transition-colors">Discord</a>
+              <a href="https://github.com/m2lan" target="_blank" class="hover:text-white transition-colors">GitHub</a>
             </li>
           </ul>
         </div>
