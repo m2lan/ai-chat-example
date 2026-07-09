@@ -1,0 +1,12 @@
+import './style.css';
+export { default as AiChatWidget } from './components/AiChatWidget.vue';
+export { default as MessageBubble } from './components/MessageBubble.vue';
+export { default as ChatInput } from './components/ChatInput.vue';
+export { createSessionManager, type SessionManager } from './composables/useSession';
+export { useChat, type ChatStatus } from './composables/useChat';
+export { useStream } from './composables/useStream';
+export { renderMessageContent, createEntityClickHandler } from './composables/useEntityLink';
+export { provideConfig, useConfig } from './config';
+export { createAgentxAdapter, type AgentxAdapterOptions } from './adapters/agentx';
+export { createChatServiceAdapter, parseChatServiceStream, type ChatServiceAdapterOptions } from './adapters/chat';
+export type { ChatMessage, ChatSession, ChatRequest, ChatResponse, StreamChunk, ToolCallInfo, ChatApiAdapter, ChatWidgetConfig, EntityRouteMap, QuickAction, MessageRole } from './types';
